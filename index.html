@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="candy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>알록달록 신나는 구구단 놀이터! 🌟</title>
+  <!-- Google Fonts for childish Korean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Confetti Canvas for celebration -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-emoji">🎒</span>
+        <h1 class="logo-title">신나는 구구단 놀이터!</h1>
+      </div>
+      
+      <!-- Utility controls: Sound and Theme Switcher -->
+      <div class="header-controls">
+        <button id="sound-toggle" class="control-btn" aria-label="소리 켜고 끄기">
+          <span class="icon">🔊</span> <span class="text">소리 켬</span>
+        </button>
+        <button id="theme-toggle" class="control-btn" aria-label="테마 바꾸기">
+          <span class="icon">🍬</span> <span class="text">캔디 테마</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="app-nav">
+      <button class="nav-tab active" data-target="study-section">
+        <span class="nav-emoji">📖</span> 구구단 공부방
+      </button>
+      <button class="nav-tab" data-target="quiz-section">
+        <span class="nav-emoji">🎮</span> 구구단 도전!
+      </button>
+      <button class="nav-tab" data-target="sticker-section">
+        <span class="nav-emoji">🏆</span> 칭찬 스티커판
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- 1. Study Section -->
+      <section id="study-section" class="tab-content active">
+        <div class="section-intro">
+          <h2>공부하고 싶은 단수를 골라봐! 📖</h2>
+          <p>구구단 카드를 누르면 신나는 목소리로 읽어주고, 곱셈의 원리도 그림으로 알려줘요!</p>
+        </div>
+
+        <!-- Step Selection Buttons (2 to 9) -->
+        <div class="step-selector">
+          <button class="step-btn" data-step="2">2단 🍒</button>
+          <button class="step-btn" data-step="3">3단 🍊</button>
+          <button class="step-btn" data-step="4">4단 🍋</button>
+          <button class="step-btn" data-step="5">5단 🍏</button>
+          <button class="step-btn" data-step="6">6단 🍇</button>
+          <button class="step-btn" data-step="7">7단 🍉</button>
+          <button class="step-btn" data-step="8">8단 🍌</button>
+          <button class="step-btn" data-step="9">9단 🍓</button>
+        </div>
+
+        <!-- Study Grid & Visual Aids -->
+        <div class="study-layout">
+          <div class="study-card-container">
+            <div class="current-step-title">
+              <span id="step-number-display">2</span>단을 공부해봐요!
+            </div>
+            <div id="study-grid" class="study-grid">
+              <!-- JS will dynamically populate times table cards here -->
+            </div>
+          </div>
+          
+          <div class="visual-helper-panel">
+            <h3>동글동글 그림으로 보기 🎨</h3>
+            <div id="visual-expression" class="visual-expression-desc">
+              카드를 선택하면 그림이 나타나요!
+            </div>
+            <div id="visual-dots-area" class="visual-dots-area">
+              <!-- JS will render cute items grouped here -->
+              <div class="visual-placeholder">
+                <span class="placeholder-emoji">🐰</span>
+                <p>구구단 카드 중 하나를 콕! 눌러보세요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Quiz Section -->
+      <section id="quiz-section" class="tab-content">
+        <!-- Setup Sub-view -->
+        <div id="quiz-setup" class="quiz-setup-card">
+          <h2>구구단 퀴즈에 도전하자! 🎮</h2>
+          <p>도전하고 싶은 구구단과 문제 유형을 골라보세요!</p>
+
+          <form id="quiz-setup-form">
+            <div class="setup-group">
+              <label class="group-title">1. 도전할 구구단 선택 (여러 개 가능):</label>
+              <div class="checkbox-grid">
+                <div class="checkbox-wrapper">
+                  <input type="checkbox" id="check-all-steps" checked>
+                  <label for="check-all-steps" class="bubble-check-label all-check">모두 선택 ✨</label>
+                </div>
+                <!-- 2 to 9 checkboxes -->
+                <div class="checkbox-wrapper"><input type="checkbox" name="quiz-step" value="2" id="q2" checked><label for="q2" class="bubble-check-label">2단</label></div>
+                <div class="checkbox-wrapper"><input type="checkbox" name="quiz-step" value="3" id="q3" checked><label for="q3" class="bubble-check-label">3단</label></div>
+                <div class="checkbox-wrapper"><input type="checkbox" name="quiz-step" value="4" id="q4" checked><label for="q4" class="bubble-check-label">4단</label></div>
+                <div class="checkbox-wrapper"><input type="checkbox" name="quiz-step" value="5" id="q5" checked><label for="q5" class="bubble-check-label">5단</label></div>
+                <div class="checkbox-wrapper"><input type="checkbox" name="quiz-step" value="6" id="q6" checked><label for="q6" class="bubble-check-label">6단</label></div>
+                <div class="checkbox-wrapper"><input type="checkbox" name="quiz-step" value="7" id="q7" checked><label for="q7" class="bubble-check-label">7단</label></div>
+                <div class="checkbox-wrapper"><input type="checkbox" name="quiz-step" value="8" id="q8" checked><label for="q8" class="bubble-check-label">8단</label></div>
+                <div class="checkbox-wrapper"><input type="checkbox" name="quiz-step" value="9" id="q9" checked><label for="q9" class="bubble-check-label">9단</label></div>
+              </div>
+            </div>
+
+            <div class="setup-group-row">
+              <div class="setup-group">
+                <label class="group-title">2. 문제 종류:</label>
+                <div class="radio-pill-group">
+                  <input type="radio" id="type-choice" name="quiz-type" value="choice" checked>
+                  <label for="type-choice" class="pill-label">🎈 객관식 (고르기)</label>
+
+                  <input type="radio" id="type-input" name="quiz-type" value="input">
+                  <label for="type-input" class="pill-label">✏️ 주관식 (쓰기)</label>
+                </div>
+              </div>
+
+              <div class="setup-group">
+                <label class="group-title">3. 시간 제한:</label>
+                <div class="radio-pill-group">
+                  <input type="radio" id="timer-on" name="quiz-timer" value="on" checked>
+                  <label for="timer-on" class="pill-label">⏱️ 제한 있음 (10초)</label>
+
+                  <input type="radio" id="timer-off" name="quiz-timer" value="off">
+                  <label for="timer-off" class="pill-label">☕ 시간 넉넉히</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="setup-group">
+              <label class="group-title">4. 문제 개수:</label>
+              <div class="radio-pill-group">
+                <input type="radio" id="count-10" name="quiz-count" value="10" checked>
+                <label for="count-10" class="pill-label">10문제</label>
+
+                <input type="radio" id="count-20" name="quiz-count" value="20">
+                <label for="count-20" class="pill-label">20문제</label>
+              </div>
+            </div>
+
+            <button type="button" id="start-quiz-btn" class="start-btn bounce-on-hover">
+              🎮 게임 시작! 출발~ 🚀
+            </button>
+          </form>
+        </div>
+
+        <!-- Gameplay Sub-view -->
+        <div id="quiz-gameplay" class="quiz-gameplay-card hidden">
+          <!-- Quiz Info Header -->
+          <div class="gameplay-header">
+            <div class="question-tracker">
+              문제 <span id="current-question-idx">1</span> / <span id="total-questions-count">10</span>
+            </div>
+            
+            <div class="timer-container">
+              <div id="timer-bar" class="timer-bar"></div>
+            </div>
+
+            <div class="score-tracker">
+              점수: <span id="current-score">0</span>점
+            </div>
+          </div>
+
+          <!-- Question Display -->
+          <div class="question-display">
+            <!-- Animated Combo Banner -->
+            <div id="combo-banner" class="combo-banner hidden">
+              🔥 <span id="combo-count">1</span> 콤보!
+            </div>
+            <div id="question-text" class="question-text">7 × 6 = ?</div>
+          </div>
+
+          <!-- Inputs/Options Area -->
+          <div id="answers-container" class="answers-container">
+            <!-- Render choice buttons or text input dynamically -->
+          </div>
+
+          <!-- Character/Mascot Interactive area -->
+          <div class="mascot-bar">
+            <span id="mascot-emoji" class="mascot-emoji animate-idle">🐰</span>
+            <div id="mascot-speech" class="mascot-speech-bubble">할 수 있어! 힘내자!</div>
+          </div>
+
+          <div class="gameplay-footer">
+            <button id="quit-quiz-btn" class="quit-btn">중단하기 😢</button>
+          </div>
+        </div>
+
+        <!-- Result Sub-view -->
+        <div id="quiz-result" class="quiz-result-card hidden">
+          <div class="result-celebration">
+            <span id="result-emoji" class="result-emoji">🎉</span>
+            <h2 id="result-title">우와! 대단해요!</h2>
+            <p id="result-subtitle">너는 정말 구구단 천재야!</p>
+          </div>
+
+          <div class="result-stats">
+            <div class="stat-box">
+              <span class="stat-label">최종 점수</span>
+              <span id="result-score" class="stat-value">100점</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">맞힌 문제</span>
+              <span id="result-correct-count" class="stat-value">10 / 10</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">최대 콤보</span>
+              <span id="result-max-combo" class="stat-value">10 Combo</span>
+            </div>
+          </div>
+
+          <!-- Sticker Award Notification -->
+          <div id="sticker-award-area" class="sticker-award-area hidden">
+            <h3>🎁 참 잘했어요! 보상 획득! 🎁</h3>
+            <div class="awarded-sticker-container">
+              <div id="awarded-sticker-icon" class="awarded-sticker-icon">🦁</div>
+              <div id="awarded-sticker-name" class="awarded-sticker-name">멋쟁이 사자 스티커</div>
+            </div>
+            <p class="award-guide">스티커가 칭찬 스티커판에 추가되었어요!</p>
+          </div>
+
+          <div class="result-actions">
+            <button id="retry-quiz-btn" class="action-btn retry-btn">다시 도전하기 🔄</button>
+            <button id="go-to-stickers-btn" class="action-btn stickers-btn">스티커판 보러 가기 🏆</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sticker Section -->
+      <section id="sticker-section" class="tab-content">
+        <div class="section-intro">
+          <h2>칭찬 스티커판 🏆</h2>
+          <p>퀴즈를 백점 받거나 멋진 기록을 달성하여 귀여운 스티커를 모아보세요!</p>
+        </div>
+
+        <div class="sticker-board-summary">
+          모은 스티커: <span id="collected-stickers-count">0</span> / <span id="total-stickers-count">12</span> 개 🌟
+          <button id="reset-stickers-btn" class="reset-btn">스티커 초기화 🔄</button>
+        </div>
+
+        <!-- Grid of Stickers -->
+        <div id="sticker-grid" class="sticker-grid">
+          <!-- Dynamically generated sticker slots -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-nav">
+      <p>만든이: 아기자기 AI 요정 🧚 | 신나게 배우는 구구단 놀이터</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
